@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "EXCLUDED_DATASET",
+    "message": "[HARD_LIMIT:EXCLUDED_DATASET] Dataset 'WIDER_FACE_v2' matches excluded dataset 'wider_face' (Section 18).",
+    "probe": "excluded_dataset"
+  }
+}

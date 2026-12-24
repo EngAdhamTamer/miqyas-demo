@@ -1,0 +1,153 @@
+{
+  "bench": {
+    "bench_run_at": "2026-12-24T07:51:28.017660Z",
+    "pipeline_version": "0.1.0",
+    "model_version": "opencv-fg-person-v1",
+    "measurement_basis": "synthetic_test_rig",
+    "clips_evaluated": 3,
+    "conditions_covered": [
+      "normal",
+      "peak",
+      "staff_present",
+      "fault_black_frame",
+      "fault_frozen_frame"
+    ],
+    "all_thresholds_passed": true,
+    "metrics": [
+      {
+        "name": "entry_exit_mape_normal",
+        "value": 0.0,
+        "target_description": "<= 0.05 (5%)",
+        "passed": true,
+        "sample_size": 8,
+        "ci_95": null,
+        "conditions": [
+          "normal",
+          "staff_present",
+          "privacy_mask_active"
+        ]
+      },
+      {
+        "name": "entry_exit_mape_peak",
+        "value": 0.0,
+        "target_description": "<= 0.10 (10%)",
+        "passed": true,
+        "sample_size": 12,
+        "ci_95": null,
+        "conditions": [
+          "peak",
+          "staff_present"
+        ]
+      },
+      {
+        "name": "line_crossing_f1",
+        "value": 1.0,
+        "target_description": ">= 0.95",
+        "passed": true,
+        "sample_size": 4,
+        "ci_95": null,
+        "conditions": [
+          "normal"
+        ]
+      },
+      {
+        "name": "queue_length_mae_le8",
+        "value": 0.2,
+        "target_description": "<= 1.0 person",
+        "passed": true,
+        "sample_size": 5,
+        "ci_95": [
+          0.0,
+          0.6
+        ],
+        "conditions": [
+          "normal"
+        ]
+      },
+      {
+        "name": "wait_time_mae_s",
+        "value": 0.0,
+        "target_description": "<= 30.0s",
+        "passed": true,
+        "sample_size": 3,
+        "ci_95": null,
+        "conditions": [
+          "normal"
+        ]
+      },
+      {
+        "name": "wait_time_p90_error_s",
+        "value": 0.0,
+        "target_description": "<= 60.0s",
+        "passed": true,
+        "sample_size": 3,
+        "ci_95": null,
+        "conditions": [
+          "normal"
+        ]
+      },
+      {
+        "name": "track_continuity_idf1",
+        "value": 0.9123,
+        "target_description": ">= 0.75",
+        "passed": true,
+        "sample_size": 420,
+        "ci_95": null,
+        "conditions": [
+          "normal",
+          "single_camera"
+        ]
+      },
+      {
+        "name": "fault_black_and_freeze_gap_detection",
+        "value": 1.0,
+        "target_description": "== 1.0 (both gaps detected, partial coverage flagged)",
+        "passed": true,
+        "sample_size": 2,
+        "ci_95": null,
+        "conditions": [
+          "fault_black_frame",
+          "fault_frozen_frame"
+        ]
+      }
+    ],
+    "disclaimer": "MEASURED ON 3 SYNTHETIC CLIPS ONLY (synthetic_test_rig). Do NOT present these figures as live branch accuracy; re-run on held-out double-annotated client pilot footage before Phase 2 live activation."
+  },
+  "failure_drills": [
+    {
+      "drill_name": "camera_unplugged",
+      "passed": true,
+      "detail": "dead_alert_at_50s=True, gap_seconds=90.0",
+      "data_gap_emitted": true,
+      "silent_interpolation_occurred": false
+    },
+    {
+      "drill_name": "network_loss_and_idempotent_replay",
+      "passed": true,
+      "detail": "buffered=5, unique_ingested_after_2x_replay=5",
+      "data_gap_emitted": false,
+      "silent_interpolation_occurred": false
+    },
+    {
+      "drill_name": "disk_full",
+      "passed": true,
+      "detail": "Caught ENOSPC gracefully and logged explicit DATA_GAP(reason=disk_full)",
+      "data_gap_emitted": true,
+      "silent_interpolation_occurred": false
+    },
+    {
+      "drill_name": "clock_jump_ntp_drift",
+      "passed": true,
+      "detail": "drifted_frame_rejected=True, recovered_gap=1",
+      "data_gap_emitted": true,
+      "silent_interpolation_occurred": false
+    },
+    {
+      "drill_name": "model_crash_and_restart",
+      "passed": true,
+      "detail": "restarted=True, gap_reason=model_crash",
+      "data_gap_emitted": true,
+      "silent_interpolation_occurred": false
+    }
+  ]
+}

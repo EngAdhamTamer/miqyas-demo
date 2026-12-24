@@ -1,0 +1,140 @@
+{
+  "shift_id": "shift-2026-12-23-pm",
+  "branch_id": "br-pilot-01",
+  "shift_date": "2026-12-23",
+  "shift_start": "2026-12-23T12:00:00+02:00",
+  "shift_end": "2026-12-23T20:00:00+02:00",
+  "measurement_basis": "non_biometric_pos_and_time_clock",
+  "coverage_ratio": 0.94,
+  "is_partial_coverage": true,
+  "total_transactions": 5,
+  "attributed_transactions": 4,
+  "unattributed_transactions": 1,
+  "attribution_rate": 0.8,
+  "contributions": [
+    {
+      "record_id": "01MAKGH32Q6N1ZX3934PNZ7WPW",
+      "branch_id": "br-pilot-01",
+      "shift_id": "shift-2026-12-23-pm",
+      "shift_date": "2026-12-23",
+      "employee_id": "emp-01",
+      "employee_display_name": "Nadia H.",
+      "station": "ctr-1",
+      "services_handled": {
+        "value": 2.0,
+        "unit": "transactions",
+        "attribution_source": "pos_till_sign_in"
+      },
+      "median_handling_time_s": {
+        "value": 75.0,
+        "unit": "seconds",
+        "attribution_source": "pos_transaction_duration"
+      },
+      "peak_counter_minutes": {
+        "value": 120.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_overlap_with_peak"
+      },
+      "shift_length_minutes": {
+        "value": 480.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_presence"
+      },
+      "unattributed_branch_services": 1,
+      "conflict_count": 0,
+      "conflicts": [],
+      "measurement_basis": "non_biometric_pos_and_time_clock"
+    },
+    {
+      "record_id": "01MAKGH32QNZMFWR8PTCHQG3FZ",
+      "branch_id": "br-pilot-01",
+      "shift_id": "shift-2026-12-23-pm",
+      "shift_date": "2026-12-23",
+      "employee_id": "emp-02",
+      "employee_display_name": "Omar S.",
+      "station": "ctr-2",
+      "services_handled": {
+        "value": 1.0,
+        "unit": "transactions",
+        "attribution_source": "pos_till_sign_in"
+      },
+      "median_handling_time_s": {
+        "value": 90.0,
+        "unit": "seconds",
+        "attribution_source": "pos_transaction_duration"
+      },
+      "peak_counter_minutes": {
+        "value": 120.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_overlap_with_peak"
+      },
+      "shift_length_minutes": {
+        "value": 480.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_presence"
+      },
+      "unattributed_branch_services": 1,
+      "conflict_count": 0,
+      "conflicts": [],
+      "measurement_basis": "non_biometric_pos_and_time_clock"
+    },
+    {
+      "record_id": "01MAKGH32QXP5MCZ1V7XE86TN4",
+      "branch_id": "br-pilot-01",
+      "shift_id": "shift-2026-12-23-pm",
+      "shift_date": "2026-12-23",
+      "employee_id": "emp-03",
+      "employee_display_name": "Salma K.",
+      "station": "ctr-2",
+      "services_handled": {
+        "value": 1.0,
+        "unit": "transactions",
+        "attribution_source": "pos_till_sign_in"
+      },
+      "median_handling_time_s": null,
+      "peak_counter_minutes": {
+        "value": 0.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_overlap_with_peak"
+      },
+      "shift_length_minutes": {
+        "value": 0.0,
+        "unit": "minutes",
+        "attribution_source": "missing_time_clock_record"
+      },
+      "unattributed_branch_services": 1,
+      "conflict_count": 1,
+      "conflicts": [
+        {
+          "conflict_id": "01MAKGH32Q0HPYRV80AS21Y2WE",
+          "branch_id": "br-pilot-01",
+          "shift_date": "2026-12-23",
+          "employee_id": "emp-03",
+          "transaction_id": "tx-4",
+          "till_id": "till-2",
+          "occurred_at": "2026-12-23T13:15:00+02:00",
+          "conflict_type": "pos_without_clock_in",
+          "description": "POS transaction tx-4 on till 'till-2' was signed in as 'emp-03', but no matching time-clock presence was found at that time.",
+          "pos_evidence": "POS tx tx-4 at 2026-12-23T13:15:00+02:00 (till=till-2)",
+          "time_clock_evidence": "No time-clock records for employee on this shift"
+        }
+      ],
+      "measurement_basis": "non_biometric_pos_and_time_clock"
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "01MAKGH32Q0HPYRV80AS21Y2WE",
+      "branch_id": "br-pilot-01",
+      "shift_date": "2026-12-23",
+      "employee_id": "emp-03",
+      "transaction_id": "tx-4",
+      "till_id": "till-2",
+      "occurred_at": "2026-12-23T13:15:00+02:00",
+      "conflict_type": "pos_without_clock_in",
+      "description": "POS transaction tx-4 on till 'till-2' was signed in as 'emp-03', but no matching time-clock presence was found at that time.",
+      "pos_evidence": "POS tx tx-4 at 2026-12-23T13:15:00+02:00 (till=till-2)",
+      "time_clock_evidence": "No time-clock records for employee on this shift"
+    }
+  ]
+}

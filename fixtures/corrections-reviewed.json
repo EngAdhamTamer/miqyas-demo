@@ -1,0 +1,33 @@
+{
+  "corrections": [
+    {
+      "correction_id": "01MAKGH337XQS7KKTS1XH3P8KV",
+      "branch_id": "br-pilot-01",
+      "shift_id": "shift-2026-12-23-pm",
+      "record_id": "01MAKGH32Q6N1ZX3934PNZ7WPW",
+      "employee_id": "emp-01",
+      "line_field": "services_handled",
+      "reason_code": "shared_till_login",
+      "note": "Covered colleague till during peak rush.",
+      "proposed_value": "3",
+      "status": "accepted",
+      "submitted_at": "2026-12-24T07:51:25.031534Z",
+      "review_sla_hours": 48,
+      "review_due_at": "2026-12-26T07:51:25.031534Z",
+      "reviewed_by": "lead-01",
+      "reviewed_at": "2026-12-24T07:51:25.038622Z",
+      "resolution_note": "Verified against shift roster log within 48h SLA.",
+      "audit_entries": [
+        {
+          "changed_by": "lead-01",
+          "changed_by_role": "shift_lead",
+          "changed_at": "2026-12-24T07:51:25.038622Z",
+          "field_name": "services_handled",
+          "previous_value": "2",
+          "new_value": "3",
+          "reason": "[accepted] Verified against shift roster log within 48h SLA."
+        }
+      ]
+    }
+  ]
+}

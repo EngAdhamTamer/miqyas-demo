@@ -1,0 +1,268 @@
+{
+  "recorded_at": "2026-12-24T07:51:21.872019+00:00",
+  "calls": [
+    {
+      "fixture": "health.json",
+      "method": "GET",
+      "url": "/api/v1/health",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 142
+    },
+    {
+      "fixture": "synth-normal.json",
+      "method": "POST",
+      "url": "/api/v1/offline/analyze-synthetic-sample",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 344215
+    },
+    {
+      "fixture": "synth-peak.json",
+      "method": "POST",
+      "url": "/api/v1/offline/analyze-synthetic-sample",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 403635
+    },
+    {
+      "fixture": "synth-fault_black_and_freeze.json",
+      "method": "POST",
+      "url": "/api/v1/offline/analyze-synthetic-sample",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 154977
+    },
+    {
+      "fixture": "comparison-erlang_c.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/counter-comparison",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 1269
+    },
+    {
+      "fixture": "comparison-simulation.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/counter-comparison",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 1114
+    },
+    {
+      "fixture": "recommendation-valid.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/recommendations/evaluate",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 1227
+    },
+    {
+      "fixture": "recommendation-low_days.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/recommendations/evaluate",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 1301
+    },
+    {
+      "fixture": "recommendation-causal.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/recommendations/evaluate",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 422,
+      "bytes": 284
+    },
+    {
+      "fixture": "recommendation-unsafe.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/recommendations/evaluate",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 1203
+    },
+    {
+      "fixture": "shift-attribution.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/attribution/compute",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 3805
+    },
+    {
+      "fixture": "self-view-emp01-manager.json",
+      "method": "GET",
+      "url": "/api/v1/employees/emp-01/contributions",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 200,
+      "bytes": 927
+    },
+    {
+      "fixture": "self-view-emp01-self.json",
+      "method": "GET",
+      "url": "/api/v1/employees/emp-01/contributions",
+      "role": "employee",
+      "user": "emp-01",
+      "status": 200,
+      "bytes": 927
+    },
+    {
+      "fixture": "self-view-emp02-cross.json",
+      "method": "GET",
+      "url": "/api/v1/employees/emp-02/contributions",
+      "role": "employee",
+      "user": "emp-01",
+      "status": 403,
+      "bytes": 69
+    },
+    {
+      "fixture": "corrections-empty.json",
+      "method": "GET",
+      "url": "/api/v1/corrections",
+      "role": "shift_lead",
+      "user": "lead-01",
+      "status": 200,
+      "bytes": 19
+    },
+    {
+      "fixture": "correction-created.json",
+      "method": "POST",
+      "url": "/api/v1/corrections",
+      "role": "employee",
+      "user": "emp-01",
+      "status": 201,
+      "bytes": 548
+    },
+    {
+      "fixture": "corrections-open.json",
+      "method": "GET",
+      "url": "/api/v1/corrections",
+      "role": "shift_lead",
+      "user": "lead-01",
+      "status": 200,
+      "bytes": 567
+    },
+    {
+      "fixture": "correction-reviewed.json",
+      "method": "POST",
+      "url": "/api/v1/corrections/01MAKGH337XQS7KKTS1XH3P8KV/review",
+      "role": "shift_lead",
+      "user": "lead-01",
+      "status": 200,
+      "bytes": 881
+    },
+    {
+      "fixture": "corrections-reviewed.json",
+      "method": "GET",
+      "url": "/api/v1/corrections",
+      "role": "shift_lead",
+      "user": "lead-01",
+      "status": 200,
+      "bytes": 900
+    },
+    {
+      "fixture": "probe-emotion_field.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 240
+    },
+    {
+      "fixture": "probe-cross_camera_track.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 250
+    },
+    {
+      "fixture": "probe-audio_capture.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 159
+    },
+    {
+      "fixture": "probe-employee_ranking.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 250
+    },
+    {
+      "fixture": "probe-raw_video_retention.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 272
+    },
+    {
+      "fixture": "probe-excluded_dataset.json",
+      "method": "POST",
+      "url": "/api/v1/policy/test-refusal",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 192
+    },
+    {
+      "fixture": "activate-live.json",
+      "method": "POST",
+      "url": "/api/v1/branches/br-pilot-01/cameras/cam-entrance-01/activate-live",
+      "role": "branch_manager",
+      "user": "mgr-01",
+      "status": 403,
+      "bytes": 1078
+    },
+    {
+      "fixture": "gates.json",
+      "method": "GET",
+      "url": "/api/v1/branches/br-pilot-01/gates",
+      "role": "auditor",
+      "user": "aud-01",
+      "status": 200,
+      "bytes": 2212
+    },
+    {
+      "fixture": "bench.json",
+      "method": "POST",
+      "url": "/api/v1/bench/run-synthetic",
+      "role": "auditor",
+      "user": "aud-01",
+      "status": 200,
+      "bytes": 2937
+    },
+    {
+      "fixture": "audit.json",
+      "method": "GET",
+      "url": "/api/v1/audit",
+      "role": "auditor",
+      "user": "aud-01",
+      "status": 200,
+      "bytes": 5464
+    }
+  ],
+  "pipeline_version": "0.1.0",
+  "source_commit": "b5224fd8e3299eeffaf2b51ccefa8093ce429ff5"
+}

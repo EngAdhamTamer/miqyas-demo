@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "PROHIBITED_FIELD",
+    "message": "[HARD_LIMIT:PROHIBITED_FIELD] Field 'employee_rank' in ShiftRecord violates Section 3 / Section 11 hard limits (no demographics, facial data, ranking, or scoring).",
+    "probe": "employee_ranking"
+  }
+}

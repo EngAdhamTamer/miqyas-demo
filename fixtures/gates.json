@@ -1,0 +1,63 @@
+{
+  "branch_id": "br-pilot-01",
+  "branch_name": "Pilot Branch (Offline / Test Rig Only — Live Gates Unsigned)",
+  "privacy_gates": {
+    "branch_id": "br-pilot-01",
+    "dpia_completed": false,
+    "dpia_signed_by": null,
+    "dpia_signed_at": null,
+    "customer_notice_installed": false,
+    "customer_notice_languages": [
+      "ar",
+      "en"
+    ],
+    "customer_notice_public_url": null,
+    "staff_briefing_distributed": false,
+    "staff_representative_consulted": null,
+    "legal_review_completed": false,
+    "legal_counsel_name": null,
+    "legal_review_jurisdiction": "Egypt (Law 151 of 2020 & applicable labour law)",
+    "legal_review_signed_at": null,
+    "processor_agreement_signed": false,
+    "data_protection_contact": null,
+    "breach_notification_route": null,
+    "raw_video_retention_days": 0,
+    "qa_clip_retention_days": 0,
+    "qa_clips_client_approved": false,
+    "derived_event_retention_months": 13
+  },
+  "safety_floors": {
+    "min_staff_on_floor": 2,
+    "min_open_counters": 1,
+    "max_continuous_work_minutes_before_break": 240,
+    "min_break_duration_minutes": 30,
+    "signed_by_client": false,
+    "signed_at": null
+  },
+  "cameras": [
+    {
+      "camera_id": "cam-entrance-01",
+      "allowed": false,
+      "blockers": [
+        "Section 14 gate missing: written DPIA not completed and signed.",
+        "Section 14 gate missing: entrance customer notice not installed.",
+        "Section 14 gate missing: written staff briefing not distributed.",
+        "Section 14 gate missing: local legal review not signed by counsel.",
+        "Section 14 gate missing: processor agreement not signed.",
+        "Section 14 gate missing: named data protection contact not set.",
+        "Section 14 gate missing: breach notification route not configured.",
+        "Section 6 gate missing: written branch owner authorization for camera.",
+        "Section 6 gate missing: read-only ONVIF account not verified.",
+        "Section 6 gate missing: dedicated camera VLAN isolation not verified.",
+        "Section 6 gate missing: default camera credentials not verified removed.",
+        "Section 6 gate missing: camera firmware currency not verified.",
+        "Section 6 gate missing: camera NTP sync not verified.",
+        "Section 3/6 gate missing: camera not covered by customer notice.",
+        "Section 3/6 gate missing: camera not covered by staff briefing."
+      ],
+      "framing_advisories": [
+        "Mount reference photo is missing (required by Section 6)."
+      ]
+    }
+  ]
+}

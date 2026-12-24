@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "CROSS_CAMERA_TRACK_REF",
+    "message": "[HARD_LIMIT:CROSS_CAMERA_TRACK_REF] Track reference 'cam-counter-02:99' does not match camera 'cam-entrance-01'; tracks may never be joined across cameras.",
+    "probe": "cross_camera_track"
+  }
+}

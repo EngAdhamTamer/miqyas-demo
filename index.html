@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Miqyas (مِقياس) — a recorded demo of privacy-respecting branch operations: CV queue replay, evidence-gated counter decisions, and non-biometric shift contribution records, captured from a real run against a synthetic test rig." />
+  <title>Miqyas (مِقياس) — Branch Operations &amp; Evidence Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="replay-banner" role="note">
+    <strong id="replayBannerTitle">Recorded run · 24 December 2026 · synthetic test rig</strong>
+    <span id="replayBannerBody">Every number, chart and refusal on this page is output the Miqyas Python pipeline produced in a single recorded run against its own synthetic video rig. There is no live camera, no branch data and no server behind this page: the buttons replay the responses captured during that run.</span>
+  </div>
+  <style>
+    .replay-banner { background: #12212b; color: #e6edf3; border-bottom: 3px solid #34d399; padding: 0.7rem 1.25rem; font-size: 0.82rem; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; align-items: baseline; }
+    .replay-banner strong { color: #6ee7b7; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.02em; white-space: nowrap; }
+    .replay-banner span { max-width: 92ch; }
+    .frozen-note { margin: -0.2rem 0 0.9rem; font-size: 0.78rem; }
+  </style>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">مِ</div>
+        <div>
+          <h1 class="brand-title" data-i18n="brand_title">Miqyas · مِقياس</h1>
+          <p class="brand-sub" data-i18n="brand_sub">Privacy-First Queue Analytics &amp; Non-Biometric Shift Records</p>
+        </div>
+      </div>
+
+      <div class="actor-bar">
+        <label class="field-compact">
+          <span data-i18n="role_label">Active Role</span>
+          <select id="roleSelect" aria-label="Active RBAC Role">
+            <option value="branch_manager">Branch Manager</option>
+            <option value="shift_lead">Shift Lead</option>
+            <option value="employee">Employee (Self-View)</option>
+            <option value="support_engineer">Support Engineer</option>
+            <option value="auditor">Auditor (Read-Only)</option>
+          </select>
+        </label>
+        <label class="field-compact">
+          <span data-i18n="user_label">Actor ID</span>
+          <input id="userInput" type="text" value="mgr-01" style="width: 112px;" />
+        </label>
+        <button id="langToggle" type="button" class="btn btn-secondary">العربية · RTL</button>
+      </div>
+    </div>
+
+    <nav class="nav-strip" aria-label="Miqyas Modules">
+      <div class="nav-inner">
+        <button class="nav-tab active" data-tab="vision" data-i18n="nav_vision">01 · CV Pipeline &amp; Offline Video</button>
+        <button class="nav-tab" data-tab="decisions" data-i18n="nav_decisions">02 · Counter Decisions &amp; Evidence Gate</button>
+        <button class="nav-tab" data-tab="fairness" data-i18n="nav_fairness">03 · Shift Record, Self-View &amp; Corrections</button>
+        <button class="nav-tab" data-tab="governance" data-i18n="nav_governance">04 · Hard Limits Lab, Gates &amp; Bench</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="editorial-banner">
+      <div>
+        <h2 data-i18n="hero_heading">Measured branch operations, without covert surveillance.</h2>
+        <p data-i18n="hero_desc">
+          Every figure below was computed by the Python pipeline in one recorded run against its synthetic video rig, and tagged with its exact measurement basis, coverage ratio, and confidence. Nothing here is live: no camera, no branch data, no server. Live branch cameras remain programmatically blocked until Phase 0 and Section 14 gates are signed.
+        </p>
+      </div>
+      <div class="meta-telemetry">
+        <div class="meta-datum">
+          <span class="k" data-i18n="meta_pipeline">Pipeline</span>
+          <span class="v" id="hdrPipeline">v0.1.0</span>
+        </div>
+        <div class="meta-datum">
+          <span class="k" data-i18n="meta_cameras">Live Cameras</span>
+          <span class="v" id="hdrCameras">0 (Gates Closed)</span>
+        </div>
+        <div class="meta-datum">
+          <span class="k" data-i18n="meta_retention">Raw Video Retention</span>
+          <span class="v">0 days</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         TAB 1: PHASE 1 OFFLINE VIDEO & LIVE CV TELEMETRY REPLAY
+         ============================================================ -->
+    <section class="tab-panel active" id="panel-vision">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h3 data-i18n="cv_title">Phase 1 — Deterministic Video Analysis &amp; Derived-Only Replay</h3>
+            <p data-i18n="cv_sub">
+              Runs the real OpenCV detector, pre-inference privacy mask, camera-local ByteTrack tracker, queue state machine, and stream health monitor on an encoded <code>.mp4</code> clip. Zero raw frames are stored.
+            </p>
+          </div>
+          <div class="control-row">
+            <select id="scenarioSelect" aria-label="Synthetic Video Scenario">
+              <option value="normal">Synthetic Rig: Normal Flow + Staff + Abandonment</option>
+              <option value="peak">Synthetic Rig: Peak Density (6 Customers)</option>
+              <option value="fault_black_and_freeze">Synthetic Rig: Black &amp; Frozen Frame Outages</option>
+            </select>
+            <button id="runSynthBtn" type="button" class="btn btn-primary" data-i18n="btn_run_rig">Run Pipeline</button>
+          </div>
+        </div>
+
+        <form id="uploadForm" class="control-row" style="margin-bottom: 1rem;">
+          <input type="file" id="videoFileInput" accept="video/*" />
+          <button type="submit" class="btn btn-secondary btn-sm" data-i18n="btn_upload_clip">Analyze Uploaded Clip (Purged Immediately)</button>
+          <span id="basisTag" class="tag warn">Basis: loading…</span>
+          <span id="coverageTag" class="tag">Coverage: —</span>
+        </form>
+        <p class="muted frozen-note" id="uploadNote">Clip upload is disabled here: it needs the Python backend. "Run Pipeline" replays the recorded synthetic-rig analyses (normal flow, peak density, and black/frozen-frame faults).</p>
+
+        <div id="partialCoverageBanner" class="notice-bar hidden">
+          <strong data-i18n="partial_prefix">PARTIAL COVERAGE:</strong>
+          <span id="partialCoverageText"></span>
+        </div>
+
+        <div class="cv-grid">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="cvCanvas" width="640" height="360" aria-label="Derived CV Telemetry Replay Canvas"></canvas>
+              <div class="transport">
+                <button id="playPauseBtn" type="button" class="btn btn-primary btn-sm">Pause</button>
+                <input id="frameScrubber" type="range" min="0" max="100" value="0" aria-label="Timeline Scrubber" />
+                <span class="transport-time" id="transportClock">0.0s / 42.0s</span>
+                <select id="speedSelect" aria-label="Playback Speed" style="background:#2b303a;color:#fff;border-color:#3d4452;">
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="2">2.0×</option>
+                </select>
+              </div>
+              <div class="overlay-toggles">
+                <label><input type="checkbox" id="toggleMask" checked /> <span data-i18n="ov_mask">Pre-Inference Privacy Mask</span></label>
+                <label><input type="checkbox" id="toggleHomography" checked /> <span data-i18n="ov_homography">Homography Grid (m)</span></label>
+                <label><input type="checkbox" id="toggleTracks" checked /> <span data-i18n="ov_tracks">Camera-Local Track IDs</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-telemetry-stack">
+            <div class="stat-strip">
+              <div class="stat-cell">
+                <div class="label" data-i18n="kpi_queue_now">Queue (Waiting)</div>
+                <div class="val" id="liveQueue">0</div>
+                <div class="sub" id="liveQueueMetres">0.00 m span</div>
+              </div>
+              <div class="stat-cell">
+                <div class="label" data-i18n="kpi_entries_exits">Entries / Exits</div>
+                <div class="val" id="liveEntriesExits">0 / 0</div>
+                <div class="sub" data-i18n="kpi_staff_excl">Staff excluded</div>
+              </div>
+              <div class="stat-cell">
+                <div class="label" data-i18n="kpi_served_abandoned">Served / Abandoned</div>
+                <div class="val" id="liveServedAband">0 / 0</div>
+                <div class="sub" id="liveOpenCounters">Open counters: 0</div>
+              </div>
+              <div class="stat-cell">
+                <div class="label" data-i18n="kpi_stream_state">Stream Health</div>
+                <div class="val" id="liveStreamState">HEALTHY</div>
+                <div class="sub" id="liveModelVer">—</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                <span class="muted" style="font-weight:600;" data-i18n="event_stream_title">Derived Event Stream (Section 8)</span>
+                <span class="tag" id="eventCountTag">0 events</span>
+              </div>
+              <div class="event-feed" id="eventFeed"></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="kpi-strip" id="reportKpiStrip"></div>
+
+        <div class="surface-header" style="margin-bottom:0.3rem;">
+          <div>
+            <h3 data-i18n="timeline_chart_title">Queue Timeline &amp; Data-Gap Coverage (10s Samples)</h3>
+            <p data-i18n="timeline_chart_sub">Hatched red spans mark explicit DATA_GAP intervals — subtracted from coverage and never silently interpolated.</p>
+          </div>
+        </div>
+        <div class="svg-chart-wrap" id="queueSvgWrap"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: COUNTER-OPENING COUNTERFACTUAL & EVIDENCE GATE
+         ============================================================ -->
+    <section class="tab-panel" id="panel-decisions">
+      <div class="two-col">
+        <div class="surface">
+          <div class="surface-header">
+            <div>
+              <h3 data-i18n="comp_title">Counter-Opening "What If" Comparison</h3>
+              <p data-i18n="comp_sub">Adjust measured demand &amp; service rates. Wait reductions are always reported as a range with explicit method and assumptions.</p>
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: 1rem;">
+            <label class="field-compact" style="flex:1;">
+              <span>Model Basis</span>
+              <select id="compMethod">
+                <option value="erlang_c">Erlang C Queueing Model</option>
+                <option value="simulation">Calibrated Discrete-Event Simulation</option>
+              </select>
+            </label>
+            <label class="field-compact">
+              <span>Baseline Counters</span>
+              <input type="number" id="compBase" value="2" min="1" max="8" style="width:86px;" />
+            </label>
+            <label class="field-compact">
+              <span>Proposed Counters</span>
+              <input type="number" id="compProp" value="3" min="1" max="10" style="width:86px;" />
+            </label>
+          </div>
+
+          <div class="slider-field">
+            <div class="top"><span>Measured Arrival Rate</span><span class="mono" id="valArr">54 / hr</span></div>
+            <input type="range" id="slArr" min="10" max="140" value="54" />
+          </div>
+          <div class="slider-field">
+            <div class="top"><span>Measured Service Rate / Counter</span><span class="mono" id="valSvc">30 / hr</span></div>
+            <input type="range" id="slSvc" min="12" max="60" value="30" />
+          </div>
+          <div class="slider-field">
+            <div class="top"><span>Observed Coverage</span><span class="mono" id="valCov">88%</span></div>
+            <input type="range" id="slCov" min="40" max="100" value="88" />
+          </div>
+
+          <button id="runCompBtn" type="button" class="btn btn-primary">Recompute Counterfactual</button>
+        </div>
+
+        <p class="muted frozen-note" id="compFrozenNote">Recorded build: the rate sliders and counter counts are fixed at the run's inputs (54 arrivals/hr, 30 services/hr per counter, 88% coverage, 2 → 3 counters). Both model bases were recorded separately and still switch.</p>
+        <div class="surface" id="compOutputCard">
+          <div class="surface-header">
+            <div>
+              <h3 id="compHeadline">Counter Comparison</h3>
+              <p id="compBasisLabel" class="muted"></p>
+            </div>
+            <span id="compCovBadge" class="tag"></span>
+          </div>
+          <div id="compPartialWarn" class="notice-bar hidden"></div>
+          <div class="svg-chart-wrap" id="compSvgWrap"></div>
+          <h4 style="margin:0.85rem 0 0.35rem;font-size:0.88rem;">Plain-Language Assumptions</h4>
+          <ul class="assumptions-list" id="compAssumptions"></ul>
+          <p class="muted" id="compCaveat" style="margin-top:0.65rem;"></p>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h3 data-i18n="rec_title">Section 10 Evidence-Gated Recommendation Engine</h3>
+            <p data-i18n="rec_sub">Test the hard governance rules: below 10 usable days or 80% coverage downgrades to observation only; causal wording without a rollout is rejected; safety floors cannot be breached.</p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-rec-preset="valid">Test: Sufficient Evidence (14d, 90%)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rec-preset="low_days">Test: Too Few Days (6d → Observation)</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" data-rec-preset="causal">Test: Prohibited Causal Claim (422)</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" data-rec-preset="unsafe">Test: Below Safety Minimum Floor</button>
+          </div>
+        </div>
+        <div id="recOutput" class="probe-console">Select any evidence-gate test above to see the response /api/v1/branches/br-pilot-01/recommendations/evaluate returned during the recorded run.</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: SHIFT RECORD, EMPLOYEE SELF-VIEW & CORRECTIONS
+         ============================================================ -->
+    <section class="tab-panel" id="panel-fairness">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h3 data-i18n="shift_title">Non-Biometric Shift Record (POS + Time Clock)</h3>
+            <p data-i18n="shift_sub">Records factual work done with its attribution source. Disagreements between POS and time clock are surfaced as explicit conflicts; missing POS IDs are marked unattributed. Zero scores, percentiles, or leaderboards.</p>
+          </div>
+          <button id="computeShiftBtn" type="button" class="btn btn-primary" data-i18n="btn_compute_shift">Compute Sample Shift Record</button>
+        </div>
+        <div id="shiftSummaryArea"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="surface">
+          <div class="surface-header">
+            <div>
+              <h3 data-i18n="selfview_title">Employee Self-View &amp; Strict RBAC Isolation</h3>
+              <p data-i18n="selfview_sub">Employees only see their own contribution lines. Switch Active Role to <code>employee</code> (e.g. <code>emp-01</code>) and attempt to view <code>emp-02</code> to verify HTTP 403 isolation.</p>
+            </div>
+          </div>
+          <div class="control-row" style="margin-bottom:0.85rem;">
+            <input id="empTargetInput" type="text" value="emp-01" style="width:120px;" />
+            <button id="loadEmpSelfBtn" type="button" class="btn btn-primary btn-sm">Fetch Self-View</button>
+            <button id="testCrossEmpBtn" type="button" class="btn btn-danger-outline btn-sm">Test Cross-Employee Read (emp-01 → emp-02)</button>
+          </div>
+          <div id="empSelfResult"></div>
+
+          <hr class="divider" />
+          <h4 style="margin:0 0 0.5rem;font-size:0.9rem;">File Per-Line Correction Request (48h Review SLA)</h4>
+          <form id="corrForm" class="control-row">
+            <select id="corrField">
+              <option value="services_handled">services_handled</option>
+              <option value="peak_counter_minutes">peak_counter_minutes</option>
+              <option value="shift_length_minutes">shift_length_minutes</option>
+              <option value="station">station</option>
+            </select>
+            <select id="corrReason">
+              <option value="shared_till_login">shared_till_login</option>
+              <option value="station_swap_mid_shift">station_swap_mid_shift</option>
+              <option value="forgot_clock_in_or_out">forgot_clock_in_or_out</option>
+              <option value="pos_outage_manual_service">pos_outage_manual_service</option>
+            </select>
+            <input id="corrProposed" type="text" placeholder="Proposed value (e.g. 3)" style="width:155px;" />
+            <input id="corrNote" type="text" placeholder="Note for shift lead" style="flex:1;min-width:160px;" />
+            <button type="submit" class="btn btn-secondary btn-sm">Submit as emp-01</button>
+          </form>
+        </div>
+
+        <div class="surface">
+          <div class="surface-header">
+            <div>
+              <h3 data-i18n="corr_queue_title">Correction Review Queue &amp; Audit Trail</h3>
+              <p data-i18n="corr_queue_sub">Shift leads review within 48 hours. Every decision logs who changed what, when, and why to feed attribution accuracy reviews — never employee discipline.</p>
+            </div>
+            <button id="refreshCorrBtn" type="button" class="btn btn-secondary btn-sm">Refresh Queue</button>
+          </div>
+          <div id="corrQueueArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: HARD LIMITS LAB, PRIVACY GATES & ACCURACY BENCH
+         ============================================================ -->
+    <section class="tab-panel" id="panel-governance">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h3 data-i18n="redteam_title">Section 3 Hard-Limits Verification Lab</h3>
+            <p data-i18n="redteam_sub">Hard limits are compiled refusals, not settings. Trigger any prohibited action below to inspect the live HTTP 403 refusal returned by the backend and recorded in the audit log.</p>
+          </div>
+          <button id="probeLiveCamBtn" type="button" class="btn btn-danger-outline btn-sm">Attempt Unsigned Live RTSP Camera Activation</button>
+        </div>
+        <div class="probe-grid">
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="emotion_field">Probe: Inject Emotion &amp; Age Fields</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="cross_camera_track">Probe: Cross-Camera Track Stitching</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="audio_capture">Probe: Enable Audio / Speech Capture</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="employee_ranking">Probe: Add Employee Leaderboard / Rank</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="raw_video_retention">Probe: Retain Raw Video (30 Days)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-probe="excluded_dataset">Probe: Load Excluded WIDER FACE Dataset</button>
+        </div>
+        <div id="probeConsole" class="probe-console">Click any probe above to replay the HTTP 403 refusal the FastAPI backend returned during the recorded run.</div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h3 data-i18n="bench_title">Section 13 Bench &amp; Section 15 Failure Drills</h3>
+            <p>Replays the real synthetic <code>.mp4</code> benchmarks and all 5 operational fault drills from the recorded run.</p>
+          </div>
+          <button id="runBenchBtn" type="button" class="btn btn-primary btn-sm">Run Bench &amp; Drills (recorded)</button>
+        </div>
+        <div id="benchArea"><p class="muted">Click "Run Bench &amp; Drills" to load the recorded evaluation of 3 synthetic clips and 5 failure drills.</p></div>
+      </div>
+
+      <div class="two-col">
+        <div class="surface">
+          <div class="surface-header">
+            <div>
+              <h3 data-i18n="gates_title">Phase 0 &amp; Section 14 Gate Registry</h3>
+              <p>Status of branch legal, notice, DPIA, and per-camera authorization gates at the time of the recorded run.</p>
+            </div>
+            <button id="reloadGatesBtn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div id="gatesArea"></div>
+        </div>
+
+        <div class="surface">
+          <div class="surface-header">
+            <div>
+              <h3>Immutable Audit Log (Section 14)</h3>
+              <p>Append-only log of policy refusals, offline analyses, shift computations, corrections, clip exports, and privacy deletions.</p>
+            </div>
+            <button id="refreshAuditBtn" type="button" class="btn btn-secondary btn-sm">Refresh Audit Log</button>
+          </div>
+          <div id="auditArea"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Miqyas (مِقياس) · Commercial-License Compliant (No AGPL Weights) · Raw Video Retention: 0 Days</span>
+    <span>Static recorded build · <code>/docs</code> and <code>/metrics</code> need the FastAPI server and are not part of this demo</span>
+  </footer>
+
+  <script src="replay.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

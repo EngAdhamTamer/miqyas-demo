@@ -1,0 +1,36 @@
+{
+  "branch_id": "br-pilot-01",
+  "window_label": "13:00-15:00",
+  "basis": "erlang_c_queueing_model",
+  "basis_display_label": "Model estimate (Erlang C queueing model using measured arrival & service rates — NOT a live before-and-after trial)",
+  "baseline_counters": 2,
+  "proposed_counters": 3,
+  "arrival_rate_per_hour": 54.0,
+  "service_rate_per_counter_per_hour": 30.0,
+  "baseline_wait_p50_s": 320.2,
+  "baseline_wait_p90_s": 1285.9,
+  "proposed_wait_p50_range_s": [
+    0.0,
+    32.8
+  ],
+  "proposed_wait_p90_range_s": [
+    46.8,
+    339.3
+  ],
+  "baseline_utilisation": 0.9,
+  "proposed_utilisation": 0.6,
+  "coverage_ratio": 0.88,
+  "is_partial_coverage": true,
+  "sample_size": {
+    "days": 14,
+    "customers": 420,
+    "transactions": 390
+  },
+  "assumptions": [
+    "Arrivals are modeled as a stationary Poisson process within the window (burst arrivals will yield longer waits).",
+    "Service times are modeled as exponentially distributed and identical across counters.",
+    "Single shared FIFO queue feeding all open counters with zero jockeying or abandonment.",
+    "Range reflects ±15% arrival rate and ±10% service speed sensitivity around measured inputs (54.0 arrivals/hr, 30.0 services/hr/counter)."
+  ],
+  "caveat": "Validate with a staggered rollout across matched days before treating this estimate as measured impact."
+}

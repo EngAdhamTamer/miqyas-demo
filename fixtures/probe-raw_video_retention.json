@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "NO_DEFAULT_RAW_VIDEO_RETENTION",
+    "message": "[HARD_LIMIT:NO_DEFAULT_RAW_VIDEO_RETENTION] Raw video retention must be 0 days. Store derived events only; short QA clips require explicit client approval (max 7 days).",
+    "probe": "raw_video_retention"
+  }
+}

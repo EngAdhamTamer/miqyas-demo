@@ -1,0 +1,3 @@
+{
+  "detail": "Section 10 violation: causal wording 'cuts waits by' is not allowed on observational/modeled data (erlang_c_queueing_model). Use observational phrasing (e.g. 'days with an additional counter open had a shorter median wait') until a staggered rollout measures the effect."
+}

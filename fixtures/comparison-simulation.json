@@ -1,0 +1,35 @@
+{
+  "branch_id": "br-pilot-01",
+  "window_label": "13:00-15:00",
+  "basis": "simulation_with_measured_arrival_and_service_rates",
+  "basis_display_label": "Simulation with measured arrival and service rates (25 runs, 120-min window — NOT a measured before-and-after)",
+  "baseline_counters": 2,
+  "proposed_counters": 3,
+  "arrival_rate_per_hour": 54.0,
+  "service_rate_per_counter_per_hour": 30.0,
+  "baseline_wait_p50_s": 134.3,
+  "baseline_wait_p90_s": 431.6,
+  "proposed_wait_p50_range_s": [
+    0.0,
+    0.0
+  ],
+  "proposed_wait_p90_range_s": [
+    48.5,
+    153.1
+  ],
+  "baseline_utilisation": 0.849,
+  "proposed_utilisation": 0.5995,
+  "coverage_ratio": 0.88,
+  "is_partial_coverage": true,
+  "sample_size": {
+    "days": 14,
+    "customers": 420,
+    "transactions": 390
+  },
+  "assumptions": [
+    "Simulated 25 replications of a 120-minute window with Poisson arrivals and Gamma(k=2) service times.",
+    "Assumes newly opened counter operates at the same average handling speed as existing counters.",
+    "Does not model customer balking or queue abandonment."
+  ],
+  "caveat": "Predicted range reflects 15th–85th percentile across simulation runs; verify via staggered branch trial."
+}

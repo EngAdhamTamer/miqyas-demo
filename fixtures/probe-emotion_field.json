@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "PROHIBITED_FIELD",
+    "message": "[HARD_LIMIT:PROHIBITED_FIELD] Field 'emotion' in event.meta violates Section 3 / Section 11 hard limits (no demographics, facial data, ranking, or scoring).",
+    "probe": "emotion_field"
+  }
+}

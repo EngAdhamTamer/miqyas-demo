@@ -1,0 +1,7 @@
+{
+  "detail": {
+    "rule_id": "NO_AUDIO",
+    "message": "[HARD_LIMIT:NO_AUDIO] Audio capture and speech analysis are permanently prohibited.",
+    "probe": "audio_capture"
+  }
+}

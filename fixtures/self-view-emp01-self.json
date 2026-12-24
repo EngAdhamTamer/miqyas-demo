@@ -1,0 +1,39 @@
+{
+  "employee_id": "emp-01",
+  "notice": "Factual work record only — no scores, percentiles, rankings, or peer comparisons.",
+  "contributions": [
+    {
+      "record_id": "01MAKGH32Q6N1ZX3934PNZ7WPW",
+      "branch_id": "br-pilot-01",
+      "shift_id": "shift-2026-12-23-pm",
+      "shift_date": "2026-12-23",
+      "employee_id": "emp-01",
+      "employee_display_name": "Nadia H.",
+      "station": "ctr-1",
+      "services_handled": {
+        "value": 2.0,
+        "unit": "transactions",
+        "attribution_source": "pos_till_sign_in"
+      },
+      "median_handling_time_s": {
+        "value": 75.0,
+        "unit": "seconds",
+        "attribution_source": "pos_transaction_duration"
+      },
+      "peak_counter_minutes": {
+        "value": 120.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_overlap_with_peak"
+      },
+      "shift_length_minutes": {
+        "value": 480.0,
+        "unit": "minutes",
+        "attribution_source": "time_clock_presence"
+      },
+      "unattributed_branch_services": 1,
+      "conflict_count": 0,
+      "conflicts": [],
+      "measurement_basis": "non_biometric_pos_and_time_clock"
+    }
+  ]
+}
