@@ -50,6 +50,27 @@ html = sub(
     "meta description",
 )
 
+# ---------- link preview (og:image lives beside index.html) ----------
+OG_BLOCK = """  <meta property="og:title" content="Miqyas — privacy-first queue analytics" />
+  <meta property="og:description" content="Branch queue analytics that measure flow from video without identifying anyone: derived-only telemetry, counter decisions and non-biometric shift records, replayed from a recorded run." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://engadhamtamer.github.io/miqyas-demo/" />
+  <meta property="og:image" content="https://engadhamtamer.github.io/miqyas-demo/miqyas-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Miqyas workbench: queue lane, counters and live KPI tiles from a recorded run" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Miqyas — privacy-first queue analytics" />
+  <meta name="twitter:description" content="Branch queue analytics that measure flow from video without identifying anyone." />
+  <meta name="twitter:image" content="https://engadhamtamer.github.io/miqyas-demo/miqyas-preview.png" />
+"""
+html = sub(
+    html,
+    '<link rel="stylesheet" href="styles.css" />',
+    OG_BLOCK + '<link rel="stylesheet" href="styles.css" />',
+    "og meta",
+)
+
 banner = """<body>
   <div class="replay-banner" role="note">
     <strong id="replayBannerTitle">Recorded run · 24 December 2026 · synthetic test rig</strong>
